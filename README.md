@@ -1,2 +1,2 @@
 # Jezyki-Programowania-Obiektowego
-projekt zaliczeniowy 2026
+projekt zaliczeniowy 2026 uzywajacy llm
