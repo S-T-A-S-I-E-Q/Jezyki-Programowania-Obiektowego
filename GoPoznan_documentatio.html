@@ -1,0 +1,424 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>GoPoznań: GoPoznań – Dokumentacja techniczna</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">GoPoznań<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Planer komunikacji miejskiej Poznania z integracją LLM (Ollama)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Szukaj',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('index.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">GoPoznań – Dokumentacja techniczna </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><h1 class="doxsection"><a class="anchor" id="intro_sec"></a>
+Opis projektu</h1>
+<p><b>GoPoznań</b> to desktopowa aplikacja w języku C++ (Qt6) służąca jako planer komunikacji miejskiej dla Poznania. Aplikacja:</p>
+<ul>
+<li>pobiera i przetwarza dane rozkładowe w formacie <b>GTFS</b> (General Transit Feed Specification) udostępniane przez ZTM Poznań,</li>
+<li>wyszukuje bezpośrednie połączenia tramwajowe i autobusowe między przystankami,</li>
+<li>wyświetla najbliższe odjazdy z wybranego przystanku,</li>
+<li>integruje się z lokalnym modelem językowym (LLM) poprzez <b>Ollama</b>, aby formatować i prezentować wyniki w czytelnej formie.</li>
+</ul>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="arch_sec"></a>
+Architektura aplikacji</h1>
+<p>Aplikacja podzielona jest na moduły:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Klasa / Plik  </th><th class="markdownTableHeadNone">Wątek  </th><th class="markdownTableHeadNone">Odpowiedzialność  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="class_main_window.html" title="Główne okno aplikacji GoPoznań z wielowątkowym przetwarzaniem.">MainWindow</a></span>  </td><td class="markdownTableBodyNone">UI (główny)  </td><td class="markdownTableBodyNone">Interfejs użytkownika Qt Widgets – formularze, przyciski, wyniki  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="class_worker.html" title="Obiekt roboczy wykonujący operacje GTFS i LLM w wątku roboczym.">Worker</a></span> ⚡  </td><td class="markdownTableBodyNone"><b>roboczy</b>  </td><td class="markdownTableBodyNone">Wykonuje ciężkie operacje GTFS + LLM poza wątkiem UI  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="class_gtfs_parser.html" title="Klasa parsująca i przeszukująca dane GTFS komunikacji miejskiej Poznania.">GtfsParser</a></span>  </td><td class="markdownTableBodyNone">roboczy (R/O)  </td><td class="markdownTableBodyNone">Parsowanie i przeszukiwanie danych GTFS (tylko odczyt po init)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="class_ollama_client.html" title="Klient komunikujący się z API serwera Ollama przez HTTP/TCP.">OllamaClient</a></span>  </td><td class="markdownTableBodyNone">roboczy  </td><td class="markdownTableBodyNone">Komunikacja z lokalnym serwerem Ollama przez TCP (Winsock2)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="class_downloader.html" title="Narzędzie do pobierania i rozpakowywania danych GTFS.">Downloader</a></span>  </td><td class="markdownTableBodyNone">UI (start)  </td><td class="markdownTableBodyNone">Pobieranie i rozpakowywanie paczki GTFS z internetu  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="class_app_exception.html" title="Bazowy wyjątek aplikacji GoPoznań.">AppException</a></span>  </td><td class="markdownTableBodyNone">–  </td><td class="markdownTableBodyNone">Hierarchia wyjątków: <a class="el" href="class_network_exception.html" title="Wyjątek zgłaszany przy błędach sieciowych (Ollama niedostępna).">NetworkException</a>, <a class="el" href="class_gtfs_exception.html" title="Wyjątek zgłaszany przy błędach plików GTFS.">GtfsException</a>, <a class="el" href="class_download_exception.html" title="Wyjątek zgłaszany przy błędach pobierania danych z internetu.">DownloadException</a>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">Utils</span>  </td><td class="markdownTableBodyNone">–  </td><td class="markdownTableBodyNone">Funkcje pomocnicze inline: trimToHHMM, toLowerPl, cleanString  </td></tr>
+</table>
+<blockquote class="doxtable">
+<p><b>Uwaga:</b> ⚡ oznacza komponent kluczowy dla wielowątkowości. </p>
+</blockquote>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="llm_sec"></a>
+Wykorzystanie modelu LLM (Ollama)</h1>
+<p>Aplikacja korzysta z lokalnie uruchomionego modelu językowego <b>qwen2.5:3b</b> za pośrednictwem serwera <b>Ollama</b> działającego na <span class="tt">localhost:11434</span>.</p>
+<p>Model pełni rolę <b>formatera wyników</b> – otrzymuje gotowy wynik wyszukiwania z <a class="el" href="class_gtfs_parser.html" title="Klasa parsująca i przeszukująca dane GTFS komunikacji miejskiej Poznania.">GtfsParser</a> i przepisuje go w czytelnej formie dla użytkownika.</p>
+<h2 class="doxsection"><a class="anchor" id="prompt_sec"></a>
+Prompt (user/system prompt)</h2>
+<p>Prompt wysyłany do modelu jest konstruowany dynamicznie w <span class="tt"><a class="el" href="class_worker.html#ac4f51ea873be427c1c8e8eaff8146f34" title="Wyszukuje bezpośrednie połączenie i pyta model LLM o formatowanie.">Worker::searchRoute()</a></span> (w wątku roboczym):</p>
+<div class="fragment"><div class="line">std::string prompt =</div>
+<div class="line">    <span class="stringliteral">&quot;Twoim zadaniem jest WYŁĄCZNIE przepisanie tekstu udostępnionego przez system &quot;</span></div>
+<div class="line">    <span class="stringliteral">&quot;pod &#39;WynikC++&#39;. NIE dodawaj od siebie żadnych innych numerów, żadnych słów &quot;</span></div>
+<div class="line">    <span class="stringliteral">&quot;&#39;WynikC++&#39;, &#39;Linia&#39;, &#39;Odpowiedź&#39;, po prostu goły przepisz zawartość.\n&quot;</span></div>
+<div class="line">    <span class="stringliteral">&quot;WynikC++: &quot;</span> + cpp_route_result;</div>
+</div><!-- fragment --><p>Prompt ma charakter <b>user prompt</b> (brak systemowego system prompt – model nie ma osobnej roli systemowej; instrukcja i dane przekazywane są razem).</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="api_sec"></a>
+REST API – komunikacja z Ollama</h1>
+<p>Klasa <a class="el" href="class_ollama_client.html" title="Klient komunikujący się z API serwera Ollama przez HTTP/TCP.">OllamaClient</a> komunikuje się z Ollama przez surowe gniazdo TCP (Winsock2) wysyłając żądanie <b>HTTP POST</b> na endpoint <span class="tt">/api/generate</span>:</p>
+<div class="fragment"><div class="line">POST /api/generate HTTP/1.1</div>
+<div class="line">Host: localhost:11434</div>
+<div class="line">Content-Type: application/json</div>
+<div class="line"> </div>
+<div class="line">{</div>
+<div class="line">  <span class="stringliteral">&quot;model&quot;</span>:  <span class="stringliteral">&quot;qwen2.5:3b&quot;</span>,</div>
+<div class="line">  <span class="stringliteral">&quot;prompt&quot;</span>: <span class="stringliteral">&quot;&lt;treść promptu&gt;&quot;</span>,</div>
+<div class="line">  <span class="stringliteral">&quot;stream&quot;</span>: <span class="keyword">true</span></div>
+<div class="line">}</div>
+</div><!-- fragment --><p>Odpowiedź zwracana jest w trybie <b>streaming</b> – serwer wysyła kolejne obiekty JSON z polem <span class="tt">"response"</span>. <a class="el" href="class_ollama_client.html" title="Klient komunikujący się z API serwera Ollama przez HTTP/TCP.">OllamaClient</a> scala je w jeden ciąg tekstowy.</p>
+<p>Dokumentacja API Ollama: <a href="https://github.com/ollama/ollama/blob/main/docs/api.md">https://github.com/ollama/ollama/blob/main/docs/api.md</a></p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="threading_sec"></a>
+Wielowątkowość – wzorzec Worker Object</h1>
+<p>Aplikacja implementuje <b>pełną wielowątkowość</b> opartą na wzorcu <b><a class="el" href="class_worker.html" title="Obiekt roboczy wykonujący operacje GTFS i LLM w wątku roboczym.">Worker</a> Object</b> (QObject + <span class="tt">moveToThread</span>), rekomendowanym przez Qt5+. Ciężkie operacje (przeszukiwanie GTFS, zapytania do Ollama) wykonywane są w osobnym wątku roboczym – wątek UI pozostaje w 100% responsywny podczas pracy.</p>
+<h2 class="doxsection"><a class="anchor" id="threading_files"></a>
+Pliki implementujące wielowątkowość</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Plik  </th><th class="markdownTableHeadNone">Rola w wielowątkowości  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="_worker_8h.html" title="Klasa robocza wykonująca ciężkie operacje w osobnym wątku Qt.">Worker.h</a></span>  </td><td class="markdownTableBodyNone">Deklaracja klasy <a class="el" href="class_worker.html" title="Obiekt roboczy wykonujący operacje GTFS i LLM w wątku roboczym.">Worker</a>: sloty (wątek roboczy) + sygnały (wyniki do UI)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="_worker_8cpp.html" title="Implementacja klasy Worker – operacje GTFS i LLM w wątku roboczym.">Worker.cpp</a></span>  </td><td class="markdownTableBodyNone">Implementacja operacji GTFS i LLM blokujących wątek roboczy  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="mainwindow_8h.html" title="Główne okno interfejsu użytkownika aplikacji GoPoznań.">mainwindow.h</a></span>  </td><td class="markdownTableBodyNone">Składowe <span class="tt">QThread* workerThread_</span>, <span class="tt">Worker* worker_</span>; sygnały żądań; sloty odbioru wyników  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="mainwindow_8cpp.html" title="Implementacja głównego okna interfejsu użytkownika aplikacji GoPoznań.">mainwindow.cpp</a></span>  </td><td class="markdownTableBodyNone"><span class="tt">moveToThread()</span>, <span class="tt">start()</span>, połączenia sygnał-slot, <span class="tt">quit()</span>/<span class="tt">wait()</span> w destruktorze  </td></tr>
+</table>
+<h2 class="doxsection"><a class="anchor" id="threading_flow"></a>
+Diagram przepływu sygnałów</h2>
+<div class="fragment"><div class="line">Wątek UI (główny)               Wątek roboczy (workerThread_)</div>
+<div class="line"><a class="code hl_class" href="class_main_window.html">MainWindow</a>                       <a class="code hl_class" href="class_worker.html">Worker</a></div>
+<div class="line">  |                                |</div>
+<div class="line">  |  [klik <span class="stringliteral">&quot;Szukaj Połączenia&quot;</span>]    |</div>
+<div class="line">  |  setButtonsEnabled(<span class="keyword">false</span>)      |</div>
+<div class="line">  |  emit requestSearchRoute() ---&gt;|</div>
+<div class="line">  |                                |  <a class="code hl_slot" href="class_worker.html#ac4f51ea873be427c1c8e8eaff8146f34">Worker::searchRoute</a>()</div>
+<div class="line">  |  UI JEST RESPONSYWNE           |    parser-&gt;findDirectRoute()  [~1s GTFS]</div>
+<div class="line">  |  (można przesuwać okno,        |    ollama-&gt;askModel()         [~5s LLM]</div>
+<div class="line">  |   kliknąć inne elementy)       |    emit routeReady(html) -----|</div>
+<div class="line">  |&lt;-------------------------------|                                |</div>
+<div class="line">  |  onRouteReady(html)            |  <a class="code hl_slot" href="class_worker.html#ace12f3d6a252f42d8f18cdf95076a70c">Worker::getDepartures</a>()      |</div>
+<div class="line">  |  resultArea-&gt;setHtml(...)      |    parser-&gt;getNextDepartures() [~0.5s]</div>
+<div class="line">  |  setButtonsEnabled(<span class="keyword">true</span>)  &lt;----|    emit departuresReady(html) |</div>
+<div class="line">  |                                |                                |</div>
+<div class="ttc" id="aclass_main_window_html"><div class="ttname"><a href="class_main_window.html">MainWindow</a></div><div class="ttdoc">Główne okno aplikacji GoPoznań z wielowątkowym przetwarzaniem.</div><div class="ttdef"><b>Definicja</b> mainwindow.h:47</div></div>
+<div class="ttc" id="aclass_worker_html"><div class="ttname"><a href="class_worker.html">Worker</a></div><div class="ttdoc">Obiekt roboczy wykonujący operacje GTFS i LLM w wątku roboczym.</div><div class="ttdef"><b>Definicja</b> Worker.h:44</div></div>
+<div class="ttc" id="aclass_worker_html_ac4f51ea873be427c1c8e8eaff8146f34"><div class="ttname"><a href="class_worker.html#ac4f51ea873be427c1c8e8eaff8146f34">Worker::searchRoute</a></div><div class="ttdeci">void searchRoute(const QString &amp;from, const QString &amp;to)</div><div class="ttdoc">Wyszukuje bezpośrednie połączenie i pyta model LLM o formatowanie.</div><div class="ttdef"><b>Definicja</b> Worker.cpp:34</div></div>
+<div class="ttc" id="aclass_worker_html_ace12f3d6a252f42d8f18cdf95076a70c"><div class="ttname"><a href="class_worker.html#ace12f3d6a252f42d8f18cdf95076a70c">Worker::getDepartures</a></div><div class="ttdeci">void getDepartures(const QString &amp;from)</div><div class="ttdoc">Pobiera najbliższe odjazdy z podanego przystanku.</div><div class="ttdef"><b>Definicja</b> Worker.cpp:86</div></div>
+</div><!-- fragment --><p>Qt automatycznie używa <span class="tt">Qt::QueuedConnection</span> dla sygnałów między wątkami – gwarantuje to dostarczenie wyniku w odpowiednim wątku bez ręcznej synchronizacji.</p>
+<h2 class="doxsection"><a class="anchor" id="threading_safety"></a>
+Bezpieczeństwo wątkowe</h2>
+<ul>
+<li><b><a class="el" href="class_gtfs_parser.html" title="Klasa parsująca i przeszukująca dane GTFS komunikacji miejskiej Poznania.">GtfsParser</a></b> – po wczytaniu danych w <span class="tt"><a class="el" href="main_8cpp.html#a8de00f19fe839b9922741d8bed938ec2" title="Tworzy katalogi, pobiera GTFS i wczytuje go do parsera.">setupData()</a></span> jest wyłącznie czytany przez <a class="el" href="class_worker.html" title="Obiekt roboczy wykonujący operacje GTFS i LLM w wątku roboczym.">Worker</a>. Brak modyfikacji = brak potrzeby mutex.</li>
+<li><b><a class="el" href="class_ollama_client.html" title="Klient komunikujący się z API serwera Ollama przez HTTP/TCP.">OllamaClient</a></b> – każde wywołanie <span class="tt">sendRequest()</span> otwiera nowe gniazdo TCP. Brak stanu dzielonego między wywołaniami.</li>
+<li><b>Modyfikacja UI</b> – wyłącznie w wątku UI, przez sloty <span class="tt">onRouteReady()</span>, <span class="tt">onDeparturesReady()</span>, <span class="tt">onWorkerError()</span> – nigdy bezpośrednio z Workera.</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="threading_cleanup"></a>
+Zarządzanie cyklem życia wątku</h2>
+<div class="fragment"><div class="line"><span class="comment">// Konstruktor MainWindow:</span></div>
+<div class="line">worker_-&gt;moveToThread(workerThread_);          <span class="comment">// przenieś Worker do wątku roboczego</span></div>
+<div class="line">connect(workerThread_, &amp;QThread::finished,</div>
+<div class="line">        worker_,       &amp;QObject::deleteLater); <span class="comment">// Worker usunięty gdy wątek skończy</span></div>
+<div class="line">workerThread_-&gt;start();                        <span class="comment">// uruchom wątek roboczy</span></div>
+<div class="line"> </div>
+<div class="line"><span class="comment">// Destruktor MainWindow:</span></div>
+<div class="line">workerThread_-&gt;quit();     <span class="comment">// powiedz wątkowi żeby zakończył pętlę zdarzeń</span></div>
+<div class="line">workerThread_-&gt;wait(3000); <span class="comment">// czekaj max 3s – unikamy zawieszenia przy zamknięciu</span></div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="tests_sec"></a>
+Testy jednostkowe</h1>
+<p>Projekt zawiera zestaw testów jednostkowych opartych na frameworku <b>Qt Test</b> (wbudowany w Qt6 – brak dodatkowych zależności).</p>
+<h2 class="doxsection"><a class="anchor" id="tests_coverage"></a>
+Pokrycie testami</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Klasa testowa  </th><th class="markdownTableHeadNone">Liczba testów  </th><th class="markdownTableHeadNone">Zakres  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">TstGtfsParser  </td><td class="markdownTableBodyNone">18  </td><td class="markdownTableBodyNone">parsowanie CSV, wyszukiwanie przystanków, trasy, odjazdy, wyjątki plików  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">TstExceptions  </td><td class="markdownTableBodyNone">9  </td><td class="markdownTableBodyNone">polimorfizm wyjątków, komunikaty, izolacja typów  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">TstOllamaClient  </td><td class="markdownTableBodyNone">3  </td><td class="markdownTableBodyNone"><a class="el" href="class_network_exception.html" title="Wyjątek zgłaszany przy błędach sieciowych (Ollama niedostępna).">NetworkException</a> przy braku serwera Ollama  </td></tr>
+</table>
+<p>Testy <a class="el" href="class_gtfs_parser.html" title="Klasa parsująca i przeszukująca dane GTFS komunikacji miejskiej Poznania.">GtfsParser</a> operują na <b>syntetycznych danych GTFS</b> generowanych w pamięci (katalog tymczasowy QTemporaryDir) – nie wymagają połączenia z internetem ani prawdziwych plików ZTM.</p>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="run_sec"></a>
+Instrukcja uruchamiania aplikacji</h1>
+<h2 class="doxsection"><a class="anchor" id="prereq_sec"></a>
+Wymagania wstępne</h2>
+<ol type="1">
+<li><b>Qt 6.x</b> (z komponentami Widgets)</li>
+<li><b>CMake 3.16+</b></li>
+<li><b>Ollama</b> zainstalowany i uruchomiony z modelem qwen2.5:3b</li>
+<li>Połączenie z internetem (tylko przy pierwszym uruchomieniu – pobieranie GTFS)</li>
+</ol>
+<h2 class="doxsection"><a class="anchor" id="build_sec"></a>
+Budowanie</h2>
+<p><b>W Qt Creator:</b></p><ol type="1">
+<li>Otwórz <span class="tt">JPO2026main/CMakeLists.txt</span> jako projekt</li>
+<li>Wybierz kit (Desktop Qt 6.x MinGW)</li>
+<li>Kliknij <b>Build</b> (Ctrl+B)</li>
+<li>Kliknij <b>Run</b> (Ctrl+R)</li>
+</ol>
+<p><b>Z linii komend (PowerShell):</b> </p><div class="fragment"><div class="line">cd JPO2026main</div>
+<div class="line">mkdir build &amp;&amp; cd build</div>
+<div class="line">cmake .. -G <span class="stringliteral">&quot;MinGW Makefiles&quot;</span></div>
+<div class="line">cmake --build .</div>
+<div class="line">.\JPO2026main.exe</div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="ollama_sec"></a>
+Uruchomienie Ollama</h2>
+<p>Przed uruchomieniem aplikacji należy uruchomić serwer Ollama: </p><div class="fragment"><div class="line">ollama run qwen2.5:3b</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="run_tests_sec"></a>
+Instrukcja uruchamiania testów</h1>
+<p><b>W Qt Creator:</b></p><ol type="1">
+<li>Na pasku na dole kliknij nazwę aktywnego targetu (np. <span class="tt">JPO2026main</span>)</li>
+<li>Wybierz z listy <b><span class="tt">JPO2026_tests</span></b></li>
+<li>Kliknij ▶ Run</li>
+<li>Wyniki pojawią się w panelu <b>Application Output</b></li>
+</ol>
+<p><b>Z linii komend:</b> </p><div class="fragment"><div class="line">cd build</div>
+<div class="line">.\JPO2026_tests.exe</div>
+</div><!-- fragment --><p><b>Przez CTest (profesjonalnie):</b> </p><div class="fragment"><div class="line">ctest --test-dir build -V</div>
+</div><!-- fragment --><p>Poprawny wynik wygląda następująco: </p><div class="fragment"><div class="line">********* Start testing of TstGtfsParser *********</div>
+<div class="line">PASS   : TstGtfsParser::parseStops_WczytujeNazwePrzystanku()</div>
+<div class="line">PASS   : TstGtfsParser::parseStops_BrakPliku_RzucaGtfsException()</div>
+<div class="line">...</div>
+<div class="line">Totals: 30 passed, 0 failed, 0 skipped</div>
+<div class="line">********* Finished testing of TstOllamaClient *********</div>
+</div><!-- fragment --><hr  />
+<h1 class="doxsection"><a class="anchor" id="functions_sec"></a>
+Wykaz kluczowych funkcji i metod</h1>
+<p>Poniżej przedstawiono zestawienie wszystkich istotnych funkcji i metod publicznych aplikacji GoPoznań, pogrupowanych według modułów.</p>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="fn_main"></a>
+Plik: main.cpp – inicjalizacja aplikacji</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Funkcja  </th><th class="markdownTableHeadNone">Opis  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="main_8cpp.html#a8de00f19fe839b9922741d8bed938ec2" title="Tworzy katalogi, pobiera GTFS i wczytuje go do parsera.">setupData</a>(<a class="el" href="class_gtfs_parser.html" title="Klasa parsująca i przeszukująca dane GTFS komunikacji miejskiej Poznania.">GtfsParser</a>&amp;)</span>  </td><td class="markdownTableBodyNone">Tworzy katalogi danych, pobiera archiwum GTFS z serwera ZTM Poznań (jeśli nie istnieje na dysku), rozpakowuje ZIP i wczytuje wszystkie 4 pliki GTFS do parsera. Odporna na brakujące katalogi i pliki.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">main(int, char**)</span>  </td><td class="markdownTableBodyNone">Punkt wejścia programu. Inicjalizuje <span class="tt">QApplication</span>, tworzy obiekty <span class="tt"><a class="el" href="class_gtfs_parser.html" title="Klasa parsująca i przeszukująca dane GTFS komunikacji miejskiej Poznania.">GtfsParser</a></span> i <span class="tt"><a class="el" href="class_ollama_client.html" title="Klient komunikujący się z API serwera Ollama przez HTTP/TCP.">OllamaClient</a></span>, wywołuje <span class="tt"><a class="el" href="main_8cpp.html#a8de00f19fe839b9922741d8bed938ec2" title="Tworzy katalogi, pobiera GTFS i wczytuje go do parsera.">setupData()</a></span> z obsługą wyjątków (QMessageBox przy błędzie), a następnie otwiera <span class="tt"><a class="el" href="class_main_window.html" title="Główne okno aplikacji GoPoznań z wielowątkowym przetwarzaniem.">MainWindow</a></span>.  </td></tr>
+</table>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="fn_gtfs"></a>
+Klasa: GtfsParser – parsowanie danych GTFS</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Metoda  </th><th class="markdownTableHeadNone">Sygnatura  </th><th class="markdownTableHeadNone">Opis  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">parseStops</span>  </td><td class="markdownTableBodyNone"><span class="tt">void parseStops(const std::string&amp; filepath)</span>  </td><td class="markdownTableBodyNone">Wczytuje plik <span class="tt">stops.txt</span>. Każda linia CSV jest parsowana do struktury <span class="tt"><a class="el" href="struct_stop.html" title="Reprezentacja przystanku komunikacji miejskiej.">Stop</a></span> (id, name, lat, lon) i przechowywana w mapie <span class="tt">stops_</span> (klucz: stop_id). Rzuca <span class="tt"><a class="el" href="class_gtfs_exception.html" title="Wyjątek zgłaszany przy błędach plików GTFS.">GtfsException</a></span> gdy plik nie istnieje.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">parseRoutes</span>  </td><td class="markdownTableBodyNone"><span class="tt">void parseRoutes(const std::string&amp; filepath)</span>  </td><td class="markdownTableBodyNone">Wczytuje plik <span class="tt">routes.txt</span>. Parsuje każdą linię do struktury <span class="tt"><a class="el" href="struct_route.html" title="Reprezentacja linii komunikacyjnej (trasy).">Route</a></span> (route_id, short_name, long_name, type). Pole <span class="tt">type</span> decyduje czy linia jest tramwajem (0) czy autobusem (3).  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">parseTrips</span>  </td><td class="markdownTableBodyNone"><span class="tt">void parseTrips(const std::string&amp; filepath)</span>  </td><td class="markdownTableBodyNone">Wczytuje plik <span class="tt">trips.txt</span>. Buduje mapę <span class="tt">trip_to_route_</span> (trip_id → route_id), która jest kluczem do odnalezienia linii dla danego kursu.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">parseStopTimes</span>  </td><td class="markdownTableBodyNone"><span class="tt">void parseStopTimes(const std::string&amp; filepath)</span>  </td><td class="markdownTableBodyNone">Wczytuje plik <span class="tt">stop_times.txt</span> – największy plik GTFS. Buduje dwie mapy: <span class="tt">trip_stops_</span> (trip_id → lista <a class="el" href="struct_stop_time.html" title="Reprezentacja jednego wpisu czasu odjazdu z kursu.">StopTime</a>) oraz <span class="tt">stop_to_trips_</span> (stop_id → lista trip_id). Po wczytaniu sortuje odjazdy w każdym kursie wg <span class="tt">stop_sequence</span>.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">searchStops</span>  </td><td class="markdownTableBodyNone"><span class="tt">std::vector&lt;<a class="el" href="struct_stop.html" title="Reprezentacja przystanku komunikacji miejskiej.">Stop</a>&gt; searchStops(const std::string&amp; query)</span>  </td><td class="markdownTableBodyNone">Przeszukuje wszystkie przystanki case-insensitively. Obsługuje wielosłowowe zapytania (wszystkie słowa muszą wystąpić w nazwie). Zwraca maksymalnie 15 trafień.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">findDirectRoute</span>  </td><td class="markdownTableBodyNone"><span class="tt">std::string findDirectRoute(const std::string&amp; from_query, const std::string&amp; to_query)</span>  </td><td class="markdownTableBodyNone">Wyszukuje bezpośrednie połączenia między dwoma przystankami. Dla każdego kursu zatrzymującego się na przystanku startowym sprawdza, czy w dalszej sekwencji (po przystanku startowym) pojawia się przystanek docelowy. Zwraca ciąg numerów linii lub komunikat o braku połączeń.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">getNextDepartures</span>  </td><td class="markdownTableBodyNone"><span class="tt">std::string getNextDepartures(const std::string&amp; stop_query)</span>  </td><td class="markdownTableBodyNone">Pobiera aktualny czas systemowy i zwraca do 5 najbliższych odjazdów tramwajów i do 5 autobusów z podanego przystanku. Wynik jest sformatowanym tekstem z sekcjami „Tramwaje" i „Autobusy".  </td></tr>
+</table>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="fn_ollama"></a>
+Klasa: OllamaClient – komunikacja z LLM</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Metoda  </th><th class="markdownTableHeadNone">Sygnatura  </th><th class="markdownTableHeadNone">Opis  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="class_ollama_client.html" title="Klient komunikujący się z API serwera Ollama przez HTTP/TCP.">OllamaClient</a></span>  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="class_ollama_client.html" title="Klient komunikujący się z API serwera Ollama przez HTTP/TCP.">OllamaClient</a>(const std::string&amp; host, int port)</span>  </td><td class="markdownTableBodyNone">Konstruktor. Inicjalizuje bibliotekę Winsock2 (<span class="tt">WSAStartup</span>) i przechowuje adres hosta oraz port serwera Ollama.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">askModel</span>  </td><td class="markdownTableBodyNone"><span class="tt">std::string askModel(const std::string&amp; model, const std::string&amp; prompt)</span>  </td><td class="markdownTableBodyNone">Buduje żądanie HTTP POST do Ollama (<span class="tt">/api/generate</span>), wysyła prompt do wskazanego modelu i scala strumieniowe fragmenty odpowiedzi JSON (pole <span class="tt">"response"</span>) w jeden łańcuch tekstowy. Rzuca <span class="tt"><a class="el" href="class_network_exception.html" title="Wyjątek zgłaszany przy błędach sieciowych (Ollama niedostępna).">NetworkException</a></span> gdy serwer nie odpowiada.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">sendRequest</span> <em>(prywatna)</em>  </td><td class="markdownTableBodyNone"><span class="tt">std::string sendRequest(const std::string&amp; body)</span>  </td><td class="markdownTableBodyNone">Otwiera gniazdo TCP, wysyła surowe żądanie HTTP i odbiera odpowiedź w pętli do zamknięcia połączenia. Ekstrahuje treść z ciała HTTP i zwraca ją jako string.  </td></tr>
+</table>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="fn_downloader"></a>
+Klasa: Downloader – pobieranie danych</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Metoda  </th><th class="markdownTableHeadNone">Sygnatura  </th><th class="markdownTableHeadNone">Opis  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">downloadGTFS</span>  </td><td class="markdownTableBodyNone"><span class="tt">static bool downloadGTFS(const std::string&amp; url, const std::string&amp; outputPath)</span>  </td><td class="markdownTableBodyNone">Pobiera plik ZIP z podanego URL przy użyciu WinAPI <span class="tt">URLDownloadToFileW</span> (urlmon.lib). Zwraca <span class="tt">true</span> przy sukcesie; rzuca <span class="tt"><a class="el" href="class_download_exception.html" title="Wyjątek zgłaszany przy błędach pobierania danych z internetu.">DownloadException</a></span> z kodem HRESULT przy błędzie.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">extractZIP</span>  </td><td class="markdownTableBodyNone"><span class="tt">static bool extractZIP(const std::string&amp; zipPath, const std::string&amp; extractDir)</span>  </td><td class="markdownTableBodyNone">Rozpakowuje archiwum ZIP do wskazanego katalogu za pomocą polecenia PowerShell <span class="tt">Expand-Archive</span>. Nie wymaga zewnętrznych bibliotek ZIP. Rzuca <span class="tt"><a class="el" href="class_download_exception.html" title="Wyjątek zgłaszany przy błędach pobierania danych z internetu.">DownloadException</a></span> gdy polecenie zwróci kod błędu.  </td></tr>
+</table>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="fn_mainwindow"></a>
+Klasa: MainWindow – interfejs użytkownika</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Metoda  </th><th class="markdownTableHeadNone">Sygnatura  </th><th class="markdownTableHeadNone">Wątek  </th><th class="markdownTableHeadNone">Opis  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="class_main_window.html" title="Główne okno aplikacji GoPoznań z wielowątkowym przetwarzaniem.">MainWindow</a></span>  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="class_main_window.html" title="Główne okno aplikacji GoPoznań z wielowątkowym przetwarzaniem.">MainWindow(GtfsParser*, OllamaClient*, QWidget*)</a></span>  </td><td class="markdownTableBodyNone">UI  </td><td class="markdownTableBodyNone">Konstruktor. Buduje interfejs Qt, tworzy <a class="el" href="class_worker.html" title="Obiekt roboczy wykonujący operacje GTFS i LLM w wątku roboczym.">Worker</a> i QThread, przenosi <a class="el" href="class_worker.html" title="Obiekt roboczy wykonujący operacje GTFS i LLM w wątku roboczym.">Worker</a> przez <span class="tt">moveToThread()</span>, podpina sygnały/sloty między wątkami, uruchamia wątek.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">~MainWindow</span>  </td><td class="markdownTableBodyNone"><span class="tt">~MainWindow()</span>  </td><td class="markdownTableBodyNone">UI  </td><td class="markdownTableBodyNone">Destruktor. Bezpiecznie zatrzymuje wątek roboczy: <span class="tt">quit()</span> + <span class="tt">wait(3000)</span>.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">onSearchRouteClicked</span> <em>(slot)</em>  </td><td class="markdownTableBodyNone"><span class="tt">void onSearchRouteClicked()</span>  </td><td class="markdownTableBodyNone">UI  </td><td class="markdownTableBodyNone">Waliduje pola formularza, dezaktywuje przyciski, wyświetla wskaźnik ładowania i emituje <span class="tt">requestSearchRoute()</span> do wątku roboczego.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">onNextDeparturesClicked</span> <em>(slot)</em>  </td><td class="markdownTableBodyNone"><span class="tt">void onNextDeparturesClicked()</span>  </td><td class="markdownTableBodyNone">UI  </td><td class="markdownTableBodyNone">Waliduje pole „Skąd", dezaktywuje przyciski i emituje `requestGetDepartures()` do wątku roboczego.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">`onRouteReady` *(slot)*  </td><td class="markdownTableBodyNone">`void onRouteReady(const QString&amp;)`  </td><td class="markdownTableBodyNone">UI  </td><td class="markdownTableBodyNone">**Odbiera** wynik trasy z wątku roboczego (QueuedConnection) i wyświetla jako HTML. Reaktywuje przyciski.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">`onDeparturesReady` *(slot)*  </td><td class="markdownTableBodyNone">`void onDeparturesReady(const QString&amp;)`  </td><td class="markdownTableBodyNone">UI  </td><td class="markdownTableBodyNone">**Odbiera** wynik odjazdów z wątku roboczego i wyświetla jako HTML. Reaktywuje przyciski.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">`onWorkerError` *(slot)*  </td><td class="markdownTableBodyNone">`void onWorkerError(const QString&amp;, const QString&amp;)`  </td><td class="markdownTableBodyNone">UI  </td><td class="markdownTableBodyNone">**Odbiera** błąd z wątku roboczego, wyświetla w `resultArea_` i QMessageBox. Reaktywuje przyciski.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">`setButtonsEnabled` *(pryw.)*  </td><td class="markdownTableBodyNone">`void setButtonsEnabled(bool)`  </td><td class="markdownTableBodyNone">UI  </td><td class="markdownTableBodyNone">Blokuje/odblokowuje oba przyciski jednocześnie – zapobiega podwójnemu kliknięciu.  </td></tr>
+</table>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="fn_worker"></a>
+Klasa: Worker ⚡ – operacje w wątku roboczym</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Metoda  </th><th class="markdownTableHeadNone">Sygnatura  </th><th class="markdownTableHeadNone">Wątek  </th><th class="markdownTableHeadNone">Opis  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="class_worker.html" title="Obiekt roboczy wykonujący operacje GTFS i LLM w wątku roboczym.">Worker</a></span>  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="class_worker.html" title="Obiekt roboczy wykonujący operacje GTFS i LLM w wątku roboczym.">Worker(GtfsParser*, OllamaClient*, QObject*)</a></span>  </td><td class="markdownTableBodyNone">UI (tworzony)  </td><td class="markdownTableBodyNone">Konstruktor. Przyjmuje wskaźniki do współdzielonych zasobów. Obiekt jest następnie przenoszony do wątku roboczego przez <span class="tt">moveToThread()</span>.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">searchRoute</span> <em>(slot)</em>  </td><td class="markdownTableBodyNone"><span class="tt">void searchRoute(const QString&amp; from, const QString&amp; to)</span>  </td><td class="markdownTableBodyNone"><b>roboczy</b>  </td><td class="markdownTableBodyNone">Wywołuje <span class="tt"><a class="el" href="class_gtfs_parser.html#a7301cf8d305d5ca56270a4c31be2e2e4" title="Wyszukuje bezpośrednie połączenia między dwoma przystankami.">GtfsParser::findDirectRoute()</a></span> + <span class="tt"><a class="el" href="class_ollama_client.html#ac6c14fa38e390a3c06495957c39354fe" title="Wysyła prompt do modelu LLM i zwraca jego odpowiedź.">OllamaClient::askModel()</a></span>. Emituje <span class="tt">routeReady(html)</span> lub <span class="tt">errorOccurred(msg, type)</span>.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">getDepartures</span> <em>(slot)</em>  </td><td class="markdownTableBodyNone"><span class="tt">void getDepartures(const QString&amp; from)</span>  </td><td class="markdownTableBodyNone"><b>roboczy</b>  </td><td class="markdownTableBodyNone">Wywołuje <span class="tt"><a class="el" href="class_gtfs_parser.html#a072cb290c70caece2ed17abee88837e3" title="Zwraca najbliższe odjazdy z podanego przystanku.">GtfsParser::getNextDepartures()</a></span>. Emituje <span class="tt">departuresReady(html)</span> lub <span class="tt">errorOccurred(msg, type)</span>.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">routeReady</span> <em>(sygnał)</em>  </td><td class="markdownTableBodyNone"><span class="tt">void routeReady(const QString&amp; html)</span>  </td><td class="markdownTableBodyNone">→ UI  </td><td class="markdownTableBodyNone">Emitowany po sukcesie <span class="tt">searchRoute()</span>. Odebrany przez <span class="tt"><a class="el" href="class_main_window.html#a2e517bd9935cab334e74b1de8fa4b8a8" title="Odbiera gotowy wynik wyszukiwania trasy z wątku roboczego.">MainWindow::onRouteReady()</a></span> w wątku UI przez QueuedConnection.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">departuresReady</span> <em>(sygnał)</em>  </td><td class="markdownTableBodyNone"><span class="tt">void departuresReady(const QString&amp; html)</span>  </td><td class="markdownTableBodyNone">→ UI  </td><td class="markdownTableBodyNone">Emitowany po sukcesie <span class="tt">getDepartures()</span>. Odebrany przez <span class="tt"><a class="el" href="class_main_window.html#adbd8ed6c0a20978a46ebda0021dfefcf" title="Odbiera gotowy wynik odjazdów z wątku roboczego.">MainWindow::onDeparturesReady()</a></span>.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">errorOccurred</span> <em>(sygnał)</em>  </td><td class="markdownTableBodyNone"><span class="tt">void errorOccurred(const QString&amp; msg, const QString&amp; type)</span>  </td><td class="markdownTableBodyNone">→ UI  </td><td class="markdownTableBodyNone">Emitowany przy każdym wyjątku z wątku roboczego. Odebrany przez <span class="tt"><a class="el" href="class_main_window.html#abcb641ed3bb4ec388cd4fe6c86538436" title="Odbiera komunikat błędu z wątku roboczego.">MainWindow::onWorkerError()</a></span>.  </td></tr>
+</table>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="fn_utils"></a>
+Plik: Utils.h – funkcje pomocnicze</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Funkcja  </th><th class="markdownTableHeadNone">Sygnatura  </th><th class="markdownTableHeadNone">Opis  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="_utils_8h.html#af9d282f467f8bd9dbe74bba5ad766d62" title="Usuwa cudzysłowy z łańcucha znaków (in-place).">cleanString</a></span>  </td><td class="markdownTableBodyNone"><span class="tt">void <a class="el" href="_utils_8h.html#af9d282f467f8bd9dbe74bba5ad766d62" title="Usuwa cudzysłowy z łańcucha znaków (in-place).">cleanString</a>(std::string&amp; s)</span>  </td><td class="markdownTableBodyNone">Usuwa wszystkie znaki cudzysłowu <span class="tt">"</span> z łańcucha (in-place). Używana podczas parsowania pól CSV w plikach GTFS, gdzie wartości mogą być otoczone cudzysłowami (np. <span class="tt">"Rondo Kaponiera"</span>).  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="_utils_8h.html#a8595e84a3936bc14238ef61ef5f14188" title="Zamienia wszystkie znaki łańcucha na małe litery.">toLowerPl</a></span>  </td><td class="markdownTableBodyNone"><span class="tt">std::string <a class="el" href="_utils_8h.html#a8595e84a3936bc14238ef61ef5f14188" title="Zamienia wszystkie znaki łańcucha na małe litery.">toLowerPl(std::string s)</a></span>  </td><td class="markdownTableBodyNone">Zwraca kopię łańcucha z wszystkimi znakami zamienionymi na małe litery. Używana do wyszukiwania przystanków bez rozróżniania wielkości liter (case-insensitive).  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="_utils_8h.html#ae4926f1bbc0766b7cb305d5b9ba3f38a" title="Przycina czas z formatu HH:MM:SS do HH:MM.">trimToHHMM</a></span>  </td><td class="markdownTableBodyNone"><span class="tt">std::string <a class="el" href="_utils_8h.html#ae4926f1bbc0766b7cb305d5b9ba3f38a" title="Przycina czas z formatu HH:MM:SS do HH:MM.">trimToHHMM</a>(const std::string&amp; t)</span>  </td><td class="markdownTableBodyNone">Przycina czas z formatu <span class="tt">HH:MM:SS</span> do <span class="tt">HH:MM</span> (pierwsze 5 znaków). Jeśli łańcuch jest krótszy niż 5 znaków, zwracany jest bez zmian. Używana przy wyświetlaniu godzin odjazdów.  </td></tr>
+</table>
+<hr  />
+<h2 class="doxsection"><a class="anchor" id="fn_exceptions"></a>
+Hierarchia wyjątków (AppException.h)</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Klasa  </th><th class="markdownTableHeadNone">Dziedziczy po  </th><th class="markdownTableHeadNone">Kiedy rzucana  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="class_app_exception.html" title="Bazowy wyjątek aplikacji GoPoznań.">AppException</a></span>  </td><td class="markdownTableBodyNone"><span class="tt">std::runtime_error</span>  </td><td class="markdownTableBodyNone">Bazowy wyjątek – nigdy nie rzucany bezpośrednio; służy jako typ w bloku <span class="tt">catch</span>.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="class_network_exception.html" title="Wyjątek zgłaszany przy błędach sieciowych (Ollama niedostępna).">NetworkException</a></span>  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="class_app_exception.html" title="Bazowy wyjątek aplikacji GoPoznań.">AppException</a></span>  </td><td class="markdownTableBodyNone">Rzucana przez <span class="tt"><a class="el" href="class_ollama_client.html" title="Klient komunikujący się z API serwera Ollama przez HTTP/TCP.">OllamaClient</a></span> gdy gniazdo TCP nie może zostać utworzone lub serwer Ollama nie odpowiada na <span class="tt">localhost:11434</span>.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="class_gtfs_exception.html" title="Wyjątek zgłaszany przy błędach plików GTFS.">GtfsException</a></span>  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="class_app_exception.html" title="Bazowy wyjątek aplikacji GoPoznań.">AppException</a></span>  </td><td class="markdownTableBodyNone">Rzucana przez <span class="tt"><a class="el" href="class_gtfs_parser.html" title="Klasa parsująca i przeszukująca dane GTFS komunikacji miejskiej Poznania.">GtfsParser</a></span> gdy plik GTFS (<span class="tt">stops.txt</span>, <span class="tt">routes.txt</span>, <span class="tt">trips.txt</span>, <span class="tt">stop_times.txt</span>) nie istnieje lub nie można go otworzyć.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="class_download_exception.html" title="Wyjątek zgłaszany przy błędach pobierania danych z internetu.">DownloadException</a></span>  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="class_app_exception.html" title="Bazowy wyjątek aplikacji GoPoznań.">AppException</a></span>  </td><td class="markdownTableBodyNone">Rzucana przez <span class="tt"><a class="el" href="class_downloader.html" title="Narzędzie do pobierania i rozpakowywania danych GTFS.">Downloader</a></span> gdy pobieranie pliku ZIP lub jego rozpakowywanie kończy się błędem (kod HRESULT lub błąd PowerShell).  </td></tr>
+</table>
+<hr  />
+<h1 class="doxsection"><a class="anchor" id="author_sec"></a>
+Autor</h1>
+<p>Projekt JPO2026 – Języki i Paradygmaty Obiektowe, 2026 </p>
+</div></div><!-- PageDoc -->
+<a href="doxygen_crawl.html"></a>
+</div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Wygenerowano <span class="timestamp"></span> dla GoPoznań za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1 </li>
+  </ul>
+</div>
+</body>
+</html>
